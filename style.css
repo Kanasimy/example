@@ -1,0 +1,156 @@
+:root {
+    --bg-color: #0f172a;
+    --card-color: #1f2937;
+    --accent: #8b5cf6;
+    --accent-strong: #a78bfa;
+    --text-main: #e2e8f0;
+    --text-muted: #cbd5e1;
+    --shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+    --max-width: 1366px;
+    --min-width: 320px;
+    --transition: 200ms ease;
+    --font-size: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: var(--bg-color);
+    color: var(--text-main);
+    scrollbar-gutter: stable;
+    animation: fadeIn 700ms ease-in;
+    font-size: var(--font-size);
+}
+
+.page {
+    max-width: var(--max-width);
+    min-width: var(--min-width);
+    margin: 0 auto;
+    padding: 30px 20px 40px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    font-size: 2.5rem;
+}
+
+.logo span:first-child,.logo span:last-child {
+    color:var(--accent);
+}
+
+.ghost-button {
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid rgba(226, 232, 240, 0.35);
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.ghost-button:hover,
+.ghost-button:focus-visible {
+    background: rgba(226, 232, 240, 0.08);
+    transform: translateY(-1px);
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 60px 0 24px;
+}
+
+.hero__text {
+    display: grid;
+    gap: 1rem;
+    max-width: 640px;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    line-height: 1.1;
+}
+
+.h1-line {
+    display: block;
+    color: var(--accent-strong);
+}
+
+.hero__subtitle {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.cta {
+    justify-self: flex-start;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #0b1021;
+    font-weight: 700;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+.cta:hover,
+.cta:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    filter: brightness(1.05);
+}
+
+.hero__visual {
+    width: 100%;
+    height: 220px;
+    border-radius: 1rem;
+    background: linear-gradient(160deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.25)),
+    var(--card-color);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (min-width: 800px) {
+    .hero {
+        flex-direction: row;
+        align-items: center;
+        gap: 2rem;
+        padding-top: 4rem;
+    }
+
+    .hero__text {
+        flex: 1.1;
+    }
+
+    .hero__visual {
+        flex: 1;
+        min-height: 320px;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
